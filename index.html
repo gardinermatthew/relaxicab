@@ -237,13 +237,19 @@ button:focus-visible{outline:3px solid #9b7ede;outline-offset:2px}
 </style>
 <div class="bar"><h3>Sounds</h3><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <div class="snd"><div><p class="slab">Background</p><div class="sgrid">
-<button class="scard" data-a="rain"><b>Storm</b><span>Steady rain with distant thunder</span></button>
-<button class="scard" data-a="ocean"><b>Ocean</b><span>Slow waves rolling in</span></button>
-<button class="scard" data-a="fire"><b>Fireplace</b><span>Low roar and crackles</span></button>
+<button class="scard" data-a="storm"><b>Storm</b><span>Real rain with rolling thunder</span></button>
+<button class="scard" data-a="rain"><b>Rain</b><span>A steady, gentle rain</span></button>
+<button class="scard" data-a="ocean"><b>Ocean</b><span>Waves on the shore</span></button>
+<button class="scard" data-a="stream"><b>Stream</b><span>Water over rocks</span></button>
+<button class="scard" data-a="fire"><b>Fireplace</b><span>Crackling logs</span></button>
+<button class="scard" data-a="birds"><b>Birds</b><span>Morning birdsong</span></button>
+<button class="scard" data-a="night"><b>Summer night</b><span>Crickets after dark</span></button>
+<button class="scard" data-a="cafe"><b>Café</b><span>Quiet chatter and dishes</span></button>
 <button class="scard" data-a="hum"><b>Hum</b><span>Soft, steady brown noise</span></button>
-<button class="scard off" data-a="off"><b>Quiet</b></button></div></div>
+<button class="scard" data-a="off"><b>Quiet</b><span>Turn background sound off</span></button></div></div>
 <div><p class="slab">Background volume</p><input type="range" id="avol" min="0" max="100" aria-label="Background volume"></div>
 <div><p class="slab">Tap and pop sounds</p><div class="seg" id="sound"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+<details class="vnote"><summary>Sound credits</summary>Recordings from the open-source <a href="https://github.com/rafaelmardojai/blanket">Blanket</a> app: rain by alex36917 (CC BY), waves by Luftrum (CC BY), stream by gluckose (CC0), birds by kvgarlic (CC0), fireplace by ezwa, summer night by Lisa Redfern and café by stephan (public domain), edited by Porrumentzio. Thunder is generated in the app.</details>
 <p class="vnote">Background sounds keep playing while you use the rest of the app, even with the phone on silent. They will pause any music you have playing.</p></div>
 </section>
 <div id="drawer" hidden><div class="scrim" data-close></div><nav aria-label="Menu"><div class="dh"><img src="icons/icon.svg" alt="">Quiet Pages</div><button data-go="home"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.8 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>Color</button><button data-go="vent"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Vent</button><button data-go="breathe"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" opacity=".6"/><circle cx="12" cy="12" r="10" opacity=".3"/></svg>Breathe</button><button data-go="sand"><svg viewBox="0 0 24 24"><path d="M3 8c3-2 6 2 9 0s6-2 9 0M3 13c3-2 6 2 9 0s6-2 9 0M3 18c3-2 6 2 9 0s6-2 9 0"/></svg>Sand garden</button><button data-go="bubbles"><svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="3.5"/><circle cx="16.5" cy="7" r="2.5"/><circle cx="14" cy="15.5" r="4.5"/><circle cx="5.5" cy="17" r="2"/></svg>Bubble wrap</button><button data-go="jar"><svg viewBox="0 0 24 24"><path d="M8 3h8v3H8z"/><path d="M7 6h10a2 2 0 0 1 2 2v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8a2 2 0 0 1 2-2z"/><path d="M9 15h2M13 13h2M10 18h4"/></svg>Gratitude jar</button><button data-go="smiles"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Little smiles</button><hr><button data-go="sounds"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Sounds<small id="dsnd"></small></button></nav></div>
@@ -623,28 +629,24 @@ $('#pdone').onclick=()=>$('#psheet').hidden=true;
 
 /* ---------- ambience ---------- */
 let amb='off',ambN=null,bufW=null,bufB=null;
+const AMBFILE={storm:'rain',rain:'rain',ocean:'waves',stream:'stream',fire:'fireplace',birds:'birds',night:'summer-night',cafe:'coffee-shop'},AMBNAME={storm:'Storm',rain:'Rain',ocean:'Ocean',stream:'Stream',fire:'Fireplace',birds:'Birds',night:'Summer night',cafe:'Café',hum:'Hum'},sndCache={};
+function loadSnd(f){if(!sndCache[f]){const card=document.querySelector(`.scard[data-a="${amb}"] span`),old=card&&card.textContent;if(card)card.textContent='Loading…';sndCache[f]=fetch('sounds/'+f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>actxRaw().decodeAudioData(b,res,rej))).catch(()=>{delete sndCache[f];toast('Could not load that sound');return null}).finally(()=>{if(card)card.textContent=old})}return sndCache[f]}
 function noiseBuf(a,brown){const n=a.sampleRate*4,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;if(brown){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w}return b}
 function burst(a,dest,dur,freq,type,gain){const n=Math.max(1,a.sampleRate*dur|0),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type=type;f.frequency.value=freq;g.gain.value=gain;s.connect(f).connect(g).connect(dest);s.start()}
 function startAmb(name){const a=actxRaw();if(!a)return;bufW=bufW||noiseBuf(a,false);bufB=bufB||noiseBuf(a,true);
   const out=a.createGain();out.gain.value=0;out.connect(a.destination);const nodes=[],st={alive:true};
   const loop=(buf,type,freq,gain,q)=>{const s=a.createBufferSource();s.buffer=buf;s.loop=true;s.loopStart=Math.random();const f=a.createBiquadFilter();f.type=type;f.frequency.value=freq;if(q)f.Q.value=q;const g=a.createGain();g.gain.value=gain;s.connect(f).connect(g).connect(out);s.start(0,Math.random()*3);nodes.push(s);return g};
   const every=(min,max,fn)=>{const t=()=>{if(!st.alive)return;fn();setTimeout(t,min+Math.random()*(max-min))};setTimeout(t,min)};
-  if(name==='rain'){
-    const drop=t=>{const pan=a.createStereoPanner?a.createStereoPanner():null,dest=pan?(pan.pan.value=Math.random()*1.6-.8,pan.connect(out),pan):out;
-      if(Math.random()<.3){const o=a.createOscillator(),g=a.createGain(),f0=1400+Math.random()*2600,d=.018+Math.random()*.03;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f0*.55,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.03+Math.random()*.07,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(dest);o.start(t);o.stop(t+d+.01)}
-      else{const n=Math.max(1,a.sampleRate*(.002+Math.random()*.006)|0),b=a.createBuffer(1,n,a.sampleRate),dd2=b.getChannelData(0);for(let i=0;i<n;i++)dd2[i]=(Math.random()*2-1)*(1-i/n)**2;const sN=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();sN.buffer=b;f.type='bandpass';f.frequency.value=900+Math.random()*3800;f.Q.value=1.5;g.gain.value=.12+Math.random()*.35;sN.connect(f).connect(g).connect(dest);sN.start(t)}};
-    every(50,50,()=>{const t=a.currentTime+.05,n=3+Math.floor(Math.random()*4);for(let i=0;i<n;i++)drop(t+Math.random()*.05)});
-    const thunder=()=>{const t=a.currentTime,near=Math.random()<.35,dur=3+Math.random()*4,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),l=a.createOscillator(),lg=a.createGain();s.buffer=bufB;s.loop=true;f.type='lowpass';f.frequency.value=near?320:150+Math.random()*90;
-      const pk=near?1.6:.7+Math.random()*.5;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+(near?.06:.4+Math.random()*.6));g.gain.exponentialRampToValueAtTime(pk*.35,t+dur*.4);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-      l.frequency.value=2+Math.random()*4;lg.gain.value=pk*.3;l.connect(lg).connect(g.gain);s.connect(f).connect(g).connect(out);s.start(t,Math.random()*3);l.start(t);s.stop(t+dur+.1);l.stop(t+dur+.1);
-      if(near)burst(a,out,.25,1800,'highpass',.35)};
-    setTimeout(()=>st.alive&&thunder(),5000+Math.random()*3000);every(14000,34000,()=>thunder())}
-  if(name==='ocean'){const g1=loop(bufB,'lowpass',650,.45),g2=loop(bufW,'bandpass',900,.05,.6),l=a.createOscillator(),d1=a.createGain(),d2=a.createGain();l.frequency.value=.075;d1.gain.value=.38;d2.gain.value=.05;l.connect(d1).connect(g1.gain);l.connect(d2).connect(g2.gain);l.start();nodes.push(l)}
-  if(name==='fire'){loop(bufB,'lowpass',420,.6);loop(bufW,'bandpass',300,.03,.7);every(40,260,()=>burst(a,out,.006+Math.random()*.025,1400+Math.random()*2500,'highpass',.05+Math.random()*.4))}
+  const thunder=()=>{const t=a.currentTime,near=Math.random()<.35,dur=3+Math.random()*4,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),l=a.createOscillator(),lg=a.createGain();s.buffer=bufB;s.loop=true;f.type='lowpass';f.frequency.value=near?320:150+Math.random()*90;
+    const pk=near?1.8:.8+Math.random()*.5;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+(near?.06:.4+Math.random()*.6));g.gain.exponentialRampToValueAtTime(pk*.35,t+dur*.4);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    l.frequency.value=2+Math.random()*4;lg.gain.value=pk*.3;l.connect(lg).connect(g.gain);s.connect(f).connect(g).connect(out);s.start(t,Math.random()*3);l.start(t);s.stop(t+dur+.1);l.stop(t+dur+.1);if(near)burst(a,out,.25,1800,'highpass',.35)};
+  const file=AMBFILE[name];
+  if(file)loadSnd(file).then(buf=>{if(!st.alive||!buf)return;const D=buf.duration,X=Math.min(3,D/5);const go=t=>{if(!st.alive)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=buf;s.connect(g).connect(out);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+X);g.gain.setValueAtTime(1,t+D-X);g.gain.linearRampToValueAtTime(0,t+D);s.start(t);s.stop(t+D+.05);nodes.push(s);setTimeout(()=>go(t+D-X),Math.max(0,(t+D-X-a.currentTime-1.5)*1000))};go(a.currentTime+.05)});
+  if(name==='storm'){setTimeout(()=>st.alive&&thunder(),6000+Math.random()*3000);every(14000,34000,()=>thunder())}
   if(name==='hum')loop(bufB,'lowpass',900,.7);
   out.gain.setTargetAtTime(ambVol/100*1.2,a.currentTime,.7);ambN={out,nodes,st}}
 function stopAmb(){if(!ambN||!ac)return;const{out,nodes,st}=ambN;st.alive=false;out.gain.setTargetAtTime(0,ac.currentTime,.35);setTimeout(()=>{nodes.forEach(n=>{try{n.stop()}catch(e){}});out.disconnect()},1600);ambN=null}
-function setAmb(v){stopAmb();amb=v;if(v!=='off'){unlockAudio(true);startAmb(v)}else if(curView!=='bubbles')relockAudio();document.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',b.dataset.a===amb));$('#dsnd').textContent=amb==='off'?'':{rain:'Storm',ocean:'Ocean',fire:'Fireplace',hum:'Hum'}[amb]}
+function setAmb(v){stopAmb();amb=v;if(v!=='off'){unlockAudio(true);startAmb(v)}else if(curView!=='bubbles')relockAudio();document.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',b.dataset.a===amb));$('#dsnd').textContent=amb==='off'?'':AMBNAME[amb]}
 document.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',b.dataset.a==='off'));
 let ambVol=store.get('ambvol',70);$('#avol').value=ambVol;$('#avol').addEventListener('input',e=>{ambVol=+e.target.value;store.set('ambvol',ambVol);if(ambN&&ac)ambN.out.gain.setTargetAtTime(ambVol/100*1.2,ac.currentTime,.1)});
 ['touchend','pointerup','click'].forEach(ev=>document.addEventListener(ev,()=>{try{if(ac&&ac.state!=='running')ac.resume()}catch(e){}},{passive:true,capture:true}));
