@@ -1,7 +1,7 @@
 {
   "name": "Quiet Pages",
   "short_name": "Quiet Pages",
-  "description": "Dot, trace and color your way to calm.",
+  "description": "Color by letter or by tile, at your own pace.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

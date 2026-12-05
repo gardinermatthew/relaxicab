@@ -47,8 +47,8 @@ button:focus-visible{outline:3px solid #9b7ede;outline-offset:2px}
 .mbtn{display:grid;place-items:center;padding:0;flex:none}.mbtn svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
 .hrow{display:flex;align-items:center;gap:12px}.hrow h1{flex:1}
 #drawer{position:fixed;inset:0;z-index:20}#drawer .scrim{position:absolute;inset:0;background:#1d1f4a55;animation:fadein .2s}
-#drawer nav{position:absolute;top:0;left:0;bottom:0;width:min(82vw,310px);background:var(--card);padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px;overflow:auto;box-shadow:12px 0 40px -16px #1d1f4a77;animation:din .25s ease}
-@keyframes din{from{transform:translateX(-100%)}}
+#drawer nav{position:absolute;top:0;right:0;bottom:0;width:min(82vw,310px);background:var(--card);padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px;overflow:auto;box-shadow:-12px 0 40px -16px #1d1f4a77;animation:din .25s ease}
+@keyframes din{from{transform:translateX(100%)}}
 #drawer .dh{display:flex;align-items:center;gap:10px;padding:4px 8px 14px;font:700 20px Quicksand,sans-serif}#drawer .dh img{width:40px;border-radius:24%}
 #drawer nav button{display:flex;align-items:center;gap:14px;border:0;background:none;border-radius:14px;padding:0 12px;min-height:50px;font-weight:700;font-size:16px;text-align:left;color:var(--ink)}
 #drawer nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--mute);flex:none}
@@ -79,7 +79,7 @@ button:focus-visible{outline:3px solid #9b7ede;outline-offset:2px}
 .brk b{font:700 21px Quicksand,sans-serif;display:block}
 .brk span{font-size:14px;opacity:.8}
 </style>
-<header class="top"><div class="hrow"><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h1><img src="icons/icon.svg" alt="">Quiet Pages</h1></div><p>Dot, trace and color your way to calm. Progress saves on this device.</p>
+<header class="top"><div class="hrow"><h1><img src="icons/icon.svg" alt="">Quiet Pages</h1><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><p>Color by letter or by tile, at your own pace. Progress saves on this device.</p>
 <div class="opts"><div class="seg" id="detail"><button data-v="0">Relaxed</button><button data-v="1">Detailed</button><button data-v="2">Marathon</button></div>
 <div class="seg" id="pace"><button data-v="0">Swipe to fill</button><button data-v="1">One at a time</button></div>
 </div></header>
@@ -119,7 +119,7 @@ button:focus-visible{outline:3px solid #9b7ede;outline-offset:2px}
 #bn{font-size:18px;color:var(--mute);min-height:27px}
 .bgo{border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 34px;font-weight:700;min-height:48px}
 </style>
-<div class="bar"><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h3>Breathe</h3></div>
+<div class="bar"><h3>Breathe</h3><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <div class="bc"><div id="orb"></div><div><div id="bl">Ready when you are</div><div id="bn"></div></div>
 <div class="seg" id="bpat"><button data-p="box" class="on">Box 4·4·4·4</button><button data-p="relax">Relax 4·7·8</button><button data-p="calm">Even 5·5</button></div>
 <button class="bgo" id="bgo">Start</button></div>
@@ -133,7 +133,7 @@ button:focus-visible{outline:3px solid #9b7ede;outline-offset:2px}
 .bub.p{background:radial-gradient(circle at 50% 45%,#7f93ab 0 40%,#61758f 75%,#55677f);box-shadow:inset 0 3px 7px #0006;transform:scale(.86)}
 .bfoot{display:flex;justify-content:center;align-items:center;gap:14px;padding:6px 0 calc(16px + env(safe-area-inset-bottom))}
 </style>
-<div class="bar"><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h3>Bubble wrap</h3><span id="bcount" style="font-weight:700;color:var(--mute);font-size:14px"></span></div>
+<div class="bar"><h3>Bubble wrap</h3><span id="bcount" style="font-weight:700;color:var(--mute);font-size:14px"></span><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <div style="flex:1;display:grid;align-items:center"><div class="bw" id="bw"></div></div>
 <div class="bfoot"><button class="ib" id="bnew">New sheet</button></div>
 </section>
@@ -158,7 +158,7 @@ button:focus-visible{outline:3px solid #9b7ede;outline-offset:2px}
 .strip{animation:fall 1.6s cubic-bezier(.5,0,.9,.6) forwards}
 .wordf{display:inline-block;animation:rise 2.6s ease-in forwards;white-space:pre}
 </style>
-<div class="bar"><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h3>Vent</h3></div>
+<div class="bar"><h3>Vent</h3><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <div class="vb"><div id="vp"></div><div class="paper" id="vpaper"><textarea id="vt" placeholder="Type it all out. Messy is fine."></textarea></div>
 <div class="vrow"><button class="vbtn" id="vshred">Shred it</button><button class="vbtn alt" id="vfloat">Let it float away</button></div>
 <p class="vnote">Nothing you write here is saved or sent anywhere. It disappears when you let it go.</p></div>
@@ -173,7 +173,7 @@ button:focus-visible{outline:3px solid #9b7ede;outline-offset:2px}
 .sfoot2{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 12px 12px}
 .shint{font-size:13px;color:var(--mute);text-align:center;margin:0 12px}
 </style>
-<div class="bar"><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h3>Sand garden</h3></div>
+<div class="bar"><h3>Sand garden</h3><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <p class="shint">Drag to rake. Drag stones to move them, double-tap one to take it away.</p>
 <div class="sbox" id="sbox"><canvas id="scv"></canvas></div>
 <div class="sfoot2"><div class="seg" id="tines"><button data-v="3">3 tines</button><button data-v="5">5 tines</button></div><button class="ib" id="sstone">Add stone</button><button class="ib" id="ssmooth">Smooth</button></div>
@@ -194,7 +194,7 @@ button:focus-visible{outline:3px solid #9b7ede;outline-offset:2px}
 @keyframes drop{from{transform:translateY(-120px);opacity:0}}
 .newslip{animation:drop .6s cubic-bezier(.3,1.4,.5,1)}
 </style>
-<div class="bar"><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h3>Gratitude jar</h3><span id="jcount" style="font-weight:700;color:var(--mute);font-size:14px"></span></div>
+<div class="bar"><h3>Gratitude jar</h3><span id="jcount" style="font-weight:700;color:var(--mute);font-size:14px"></span><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <div class="jb"><svg id="jarsvg" viewBox="0 0 200 240" aria-hidden="true"></svg>
 <textarea id="jt" rows="2" placeholder="One good thing today, big or small…"></textarea>
 <div class="jrow"><button class="vbtn" id="jadd">Add to jar</button><button class="vbtn alt" id="jpull">Pull a note</button></div>
@@ -215,7 +215,7 @@ button:focus-visible{outline:3px solid #9b7ede;outline-offset:2px}
 .sfoot label{display:inline-grid;place-items:center}
 #sfile{position:absolute;width:1px;height:1px;opacity:0}
 </style>
-<div class="bar"><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h3>Little smiles</h3><span id="scount" style="font-weight:700;color:var(--mute);font-size:14px"></span></div>
+<div class="bar"><h3>Little smiles</h3><span id="scount" style="font-weight:700;color:var(--mute);font-size:14px"></span><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <div class="sm" id="sm"></div>
 <div class="sfoot"><button class="ib" id="snext">Another one</button><label class="ib" for="sfile">Add photos</label><input type="file" id="sfile" accept="image/*" multiple><button class="ib" id="sdel" hidden>Remove this one</button></div>
 </section>
@@ -235,7 +235,7 @@ button:focus-visible{outline:3px solid #9b7ede;outline-offset:2px}
 .slab{font-weight:700;font-size:15px;margin:0 0 6px}
 #avol{width:100%;accent-color:#7c6fd6;height:32px}
 </style>
-<div class="bar"><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h3>Sounds</h3></div>
+<div class="bar"><h3>Sounds</h3><button class="ib mbtn" data-menu aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <div class="snd"><div><p class="slab">Background</p><div class="sgrid">
 <button class="scard" data-a="rain"><b>Storm</b><span>Steady rain with distant thunder</span></button>
 <button class="scard" data-a="ocean"><b>Ocean</b><span>Slow waves rolling in</span></button>
