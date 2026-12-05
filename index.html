@@ -84,7 +84,7 @@ button:focus-visible{outline:3px solid #9b7ede;outline-offset:2px}
 <div class="seg" id="pace"><button data-v="0">Swipe to fill</button><button data-v="1">One at a time</button></div>
 </div></header>
 <section class="shelf"><h2>Color by letter</h2><p class="how">Pick a marker, then tap or drag across its letters.</p><div class="row" id="r-dot"></div></section>
-<section class="shelf"><h2>Color tiles</h2><p class="how">Pick any color and tap a shape. Each one hides a little pattern.</p><h3 class="sub">Pictures</h3><div class="row" id="r-tile"></div><h3 class="sub">Patterns</h3><div class="row" id="r-rev"></div></section>
+<section class="shelf"><h2>Color tiles</h2><p class="how">Pick any color and tap a shape. Each one hides a little pattern.</p><div class="row" id="r-tile"></div></section>
 
 </main>
 
@@ -305,7 +305,60 @@ const SCENES=[
   if(dd(u,v,.2,.12)<.05||dd(u,v,.26,.1)<.06||dd(u,v,.32,.125)<.04)return 5;return 0}},
 {n:'Harbor at dusk',pal:['#f7b9a1','#9d8ac7','#e8b04a','#d9534f','#5b8fb9','#7bb37a','#3d3550','#fff1c9','#5a6fa5','#8aa0cf'],f:(()=>{const house=(u,v)=>{const i=Math.floor(u/.125),top=.3+.12*hs(i,3),rt=top-.07,lx=fr(u/.125);if(v<rt||(v<top&&Math.abs(lx-.5)>(v-rt)/.07*.5))return v<.09||(v<.2&&hs(Math.floor(u*80),Math.floor(v*80))<(.2-v)/.11)?1:0;if(v<top)return 6;const wx=fr(u/.125*3),wy=fr((v-top)/.075);if(wx>.3&&wx<.7&&wy>.25&&wy<.75&&v<.62)return 7;if(v>.6&&Math.abs(lx-.5)<.1)return 6;return 2+i%4};
   return(u,v)=>{const WL=.66;if(v<WL)return house(u,v);if(ell(u,v,.27,.675,0,.08,.014)||(Math.abs(u-.27)<.004&&v>.6&&v<.67))return 6;if(ell(u,v,.72,.68,0,.06,.012))return 7;
-  if(fr(v*55+S(u*40)*.5)<.4)return 9;const r=house(u,WL-(v-WL)*1.3);return r<2?8:r}})()}
+  if(fr(v*55+S(u*40)*.5)<.4)return 9;const r=house(u,WL-(v-WL)*1.3);return r<2?8:r}})()},
+{n:'Kitchen table',pal:['#f3e2c0','#a8d8ea','#7aa38f','#b07a4f','#e05d5d','#fbf3e4','#f4a03a','#7cbf5a','#4a78b5','#4a3b3b'],f:(u,v)=>{const B=(x0,y0,x1,y1)=>u>=x0&&u<x1&&v>=y0&&v<y1;
+  if(Math.abs(u-.5)<.004&&v<.08)return 9;if(v>=.08&&v<.14&&Math.abs(u-.5)<.04+(v-.08)*1.2)return 8;if(dd(u,v,.5,.15)<.012)return 6;
+  if(dd(u,v,.48,.44)<.04)return 4;if(ell(u,v,.5,.405,.5,.018,.008))return 7;if(dd(u,v,.44,.5)<.045||dd(u,v,.53,.48)<.05||dd(u,v,.59,.515)<.04)return 6;if(v>.53&&ell(u,v,.5,.53,0,.13,.075))return 8;
+  if(v<.6&&ell(u,v,.24,.56,0,.1,.045))return fr((u-.14)*22)<.14&&v<.555?5:3;
+  if(dd(u,v,.76,.47)<.02)return 9;if(ell(u,v,.76,.54,0,.07,.06))return 8;if(B(.82,.5,.88,.54)&&v>.5+(u-.82)*-.4+.0)return 8;if(Math.abs(dd(u,v,.685,.54)-.035)<.009&&u<.7)return 9;
+  if(ell(u,v,.28,.665,0,.1,.028)||ell(u,v,.72,.665,0,.1,.028))return ell(u,v,.28,.665,0,.075,.018)||ell(u,v,.72,.665,0,.075,.018)?5:1;
+  if(B(.06,.6,.94,.83)&&v<.82+.015*Math.abs(S(u*40)))return(Math.floor(u*16)+Math.floor(v*30))%2?4:5;
+  if((B(.14,.8,.17,.88)||B(.83,.8,.86,.88)))return 3;
+  if(v>.86)return fr(u*7)<.03?9:3;
+  if(ell(u,v,.47,.3,-.6,.05,.02)||ell(u,v,.5,.29,.5,.05,.02)||ell(u,v,.47,.27,0,.02,.05))return 7;if(B(.44,.33,.5,.4))return 6;
+  if(B(.33,.4,.67,.425))return 3;
+  if(B(.35,.1,.65,.4)){if(u<.365||u>.635||v<.115||v>.385||Math.abs(u-.5)<.007||Math.abs(v-.25)<.006)return 9;return 1}
+  if(B(.02,.08,.28,.36)||B(.72,.08,.98,.36)){const m=u<.5?.15:.85;if(Math.abs(u-m)<.004||dd(u,v,m-.025,.3)<.01||dd(u,v,m+.025,.3)<.01)return 9;return 2}
+  if(B(0,.44,1,.6))return fr(u*20)<.08||fr(v*30)<.1?5:1;
+  if(B(0,.36,.28,.44)||B(.72,.36,1,.44))return 3;return 0}},
+{n:'Cozy living room',pal:['#cfdcc8','#b5523b','#8a5a3b','#f59e3c','#ffd166','#3f6e9e','#d98aa7','#5e9e5e','#2f2a35','#f6efe2'],f:(u,v)=>{const B=(x0,y0,x1,y1)=>u>=x0&&u<x1&&v>=y0&&v<y1;
+  if(v>.8){if(ell(u,v,.5,.91,0,.38,.075))return ell(u,v,.5,.91,0,.33,.055)?(fr(u*14)<.5?6:9):9;return fr(u*6+(Math.floor(v*25)%2)*.5)<.03?8:2}
+  if(B(.4,.55,.6,.8)||(dd(u,v,.5,.56)<.1&&v<.56&&v>.45)){if(v>.765)return 2;if(v>.66+.05*Math.abs(S(u*55))&&Math.abs(u-.5)<.08)return v>.72+.025*Math.abs(S(u*40+1))&&Math.abs(u-.5)<.05?4:3;return 8}
+  if(B(.32,.38,.68,.8))return fr(v*38)<.14||fr(u*13+(Math.floor(v*38)%2)*.5)<.07?9:1;
+  if(B(.28,.35,.72,.385))return 2;
+  if(B(.34,.27,.355,.35)||B(.375,.29,.39,.35))return 9;if(dd(u,v,.3475,.258)<.009||dd(u,v,.3825,.278)<.009)return 4;
+  if(B(.45,.2,.58,.35))return B(.465,.215,.565,.335)?(v>.29?7:(dd(u,v,.535,.25)<.02?4:5)):2;
+  if(dd(u,v,.64,.31)<.04)return dd(u,v,.64,.31)<.03?(Math.abs(u-.64)<.003&&v<.31||(Math.abs(v-.31)<.003&&u>.64&&u<.66)?8:9):8;
+  if(B(.06,.6,.28,.78)&&v<.78){if(B(.06,.6,.1,.76)||B(.24,.6,.28,.76))return 5;if(B(.1,.64,.24,.7))return 9;if(v>.75)return B(.08,.75,.1,.78)||B(.24,.75,.26,.78)?8:0;return 5}
+  if(B(.08,.44,.26,.6)&&(v>.48||dd(u,v,.17,.48)<.09))return B(.11,.5,.23,.6)?9:5;
+  if(B(.8,.66,.9,.8))return 6;if(ell(u,v,.85,.6,-.5,.06,.02)||ell(u,v,.83,.56,.7,.06,.018)||ell(u,v,.88,.55,-.9,.06,.018)||ell(u,v,.85,.5,0,.018,.06)||ell(u,v,.8,.62,.3,.05,.016))return 7;
+  if(B(.7,.05,.76,.5)||B(.94,.05,1,.5))return fr(u*70)<.35?9:6;
+  if(B(.76,.08,.94,.42)){if(Math.abs(u-.85)<.006||Math.abs(v-.25)<.006||u<.77||u>.93||v<.09||v>.41)return 9;if(dd(u,v,.89,.15)<.03)return 4;return hs(Math.floor(u*90),Math.floor(v*90))>.95?9:8}
+  if(B(.04,.08,.26,.41)){const sh=[.18,.295,.41];for(const y of sh)if(v>y-.012&&v<=y)return 2;if(u<.05||u>.25)return 2;const row=v<.18?0:v<.295?1:2,col=Math.floor(u*55),h=hs(col,row+3);if(h<.12)return 0;const top=(row===0?.1:row===1?.2:.31)+h*.03;if(v<top)return 0;return[1,3,5,7,6,4][Math.floor(h*6)]}
+  if(v>.6)return fr(u*10)<.02||Math.abs(v-.605)<.004?9:0;return 0}},
+{n:'Reading nook',pal:['#d9e4f2','#f2a7b5','#f7d38a','#9fd3c7','#9c6b48','#fbf6ec','#2e3a63','#f4c26b','#3a3346','#9a93a8'],f:(u,v)=>{const B=(x0,y0,x1,y1)=>u>=x0&&u<x1&&v>=y0&&v<y1;
+  if(ell(u,v,.66,.62,0,.075,.035)||dd(u,v,.73,.595)<.028)return 9;if(B(.715,.555,.725,.575)||B(.735,.555,.745,.575))return 9;
+  if(ell(u,v,.36,.585,0,.11,.04)||ell(u,v,.64,.585,0,.11,.04))return 5;
+  if(B(.14,.6,.86,.84)){if(fr(u/.07)<.07||fr(v/.05)<.09)return 5;return 1+(Math.floor(u/.07)+Math.floor(v/.05)*2)%3}
+  if(B(.16,.84,.19,.88)||B(.81,.84,.84,.88))return 8;
+  if(B(.18,.42,.82,.62)&&(v>.47||dd(u,v,.5,.62)<.38))return fr(u*18)<.06?8:4;
+  if(B(.86,.6,.98,.86))return Math.abs(v-.72)<.005||dd(u,v,.92,.67)<.008||dd(u,v,.92,.78)<.008?8:4;
+  if(B(.905,.52,.935,.6))return 8;if(v>=.44&&v<.52&&Math.abs(u-.92)<.035+(v-.44)*.5)return 7;
+  if(v>.86)return ell(u,v,.5,.93,0,.32,.05)?(ell(u,v,.5,.93,0,.27,.035)?3:9):(fr(u*6)<.03?8:4);
+  if(B(.24,.05,.32,.42)||B(.68,.05,.76,.42))return fr(u*60)<.3?5:1;
+  if(B(.3,.08,.7,.36)){if(u<.315||u>.685||v<.095||v>.345||Math.abs(u-.5)<.006||Math.abs(v-.22)<.005)return 5;if(dd(u,v,.6,.16)<.04)return 5;return hs(Math.floor(u*80),Math.floor(v*80))>.95?7:6}
+  if(B(.05,.18,.15,.32))return B(.065,.2,.135,.3)?3:4;if(B(.05,.35,.15,.42))return B(.062,.36,.138,.41)?2:4;
+  if(B(.85,.12,.95,.3)){if(dd(u,v,.9,.21)<.03)return 2;return dd(u,v,.9,.21)<.05?7:0}
+  return v>.42&&fr(u*12)<.012?5:0}},
+{n:'Bakery',pal:['#f7e7d4','#d1495b','#fdf0d5','#a26a42','#d9a05b','#b0703a','#f4acb7','#cfe8ef','#4a3a3a','#8fcfa8'],f:(u,v)=>{const B=(x0,y0,x1,y1)=>u>=x0&&u<x1&&v>=y0&&v<y1;
+  if(v<.12+.022*Math.abs(S(u*12*Math.PI)))return Math.floor(u*12)%2?1:2;
+  for(const[y,kind]of[[.25,0],[.38,1],[.51,2]]){if(v>y-.014&&v<=y)return 3;if(v>y-.075&&v<=y-.014){if(kind===0){const cx=fr(u*6);if(ell(cx,v,.5,y-.045,0,.36,.03))return fr(u*42)<.15?2:4}if(kind===1){const cx=fr(u*5);if(dd(cx*.2,v,.1,y-.042)<.03)return Math.abs(fr(u*5)-.5)<.03?2:5}if(kind===2){const cx=fr(u*7);if(cx>.15&&cx<.85&&v>y-.06)return cx<.3||cx>.7?5:(v<y-.04?2:4)}}}
+  if(B(.04,.13,.06,.53)||B(.94,.13,.96,.53))return 3;
+  if(B(.03,.55,.97,.86)){if(v<.565||v>.845||u<.045||u>.955)return 8;if(v>.75)return Math.abs(v-.8)<.004||fr(u*4)<.012?5:3;
+    for(const cx of[.2,.5,.8]){if(u>cx-.1&&u<cx+.1&&v>.64&&v<.74){if(v<.66+.012*Math.abs(S(u*90)))return 2;return Math.abs(v-.69)<.006?2:6}if(dd(u,v,cx,.625)<.017)return 1;if(B(cx-.12,.74,cx+.12,.75))return 8}
+    if(Math.abs(v-.75)<.004)return 8;return fr(u*25+v*12)<.08?2:7}
+  if(v>.86)return(Math.floor(u*10)+Math.floor(v*22))%2?2:8;
+  if(B(.42,.535,.58,.55))return 9;return 0}}
 ];
 const LET='ABCDEFGHIJ';
 const GLY=['M-8 0Q-4-6 0 0T8 0','M-8 3L-4-3L0 3L4-3L8 3','M-8 3C-8-5-1-5-2 1S2 6 3 0S8-5 8 3','M-8 0H8','M-8 2A3 3 0 0 1-2.7 2A3 3 0 0 1 2.7 2A3 3 0 0 1 8 2','M-8 0Q-7-3-6 0T-4 0T-2 0T0 0T2 0T4 0T6 0T8 0','M-8 3V-3H-3V3H2V-3H7V3','M-8 3L-3-3V3L2-3V3L7-3V3','M-8 0C-4-10 4 10 8 0','M-8 0Q-6-4-4 0T0 0Q2 2 4 0T8 0'];
@@ -487,10 +540,11 @@ function popSnd(){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}const a
   burst(a,a.destination,.02,2600+Math.random()*1500,'highpass',1.4);burst(a,a.destination,.05,700+Math.random()*500,'bandpass',1.6)}
 
 /* ---------- home ---------- */
+const TILE_ORDER=[['tile',20],['tile',21],['tile',22],['tile',23],['tile',14],['tile',15],['tile',16],['tile',17],['tile',18],['tile',19],['rev',0],['rev',1],['tile',6],['tile',7],['tile',8],['tile',9],['tile',10],['tile',11],['tile',12],['tile',13],['tile',0],['tile',1],['tile',2],['tile',3],['tile',4],['tile',5]];
 function renderHome(){
-  [['dot','r-dot',SCENES],['tile','r-tile',SCENES],['rev','r-rev',REV]].forEach(([m,id,list])=>{
-    const row=$('#'+id);row.innerHTML=list.map((p,i)=>`<button class="card" data-m="${m}" data-i="${i}"><canvas width="244" height="326"></canvas><b>${p.n}</b><span></span></button>`).join('');
-    row.querySelectorAll('.card').forEach(c=>{const st=makeState(m,+c.dataset.i);st.sel=-1;const ctx=c.querySelector('canvas').getContext('2d');ctx.setTransform(244/W,0,0,244/W,0,0);draw(ctx,st,true);const p=progress(st);c.querySelector('span').textContent=p>=1?'Finished':p>0?Math.floor(p*100)+'% done':'Not started'})});
+  [['r-dot',SCENES.map((_,i)=>['dot',i])],['r-tile',TILE_ORDER]].forEach(([id,list])=>{
+    const row=$('#'+id);row.innerHTML=list.map(([m,i])=>`<button class="card" data-m="${m}" data-i="${i}"><canvas width="244" height="326"></canvas><b>${(m==='rev'?REV:SCENES)[i].n}</b><span></span></button>`).join('');
+    row.querySelectorAll('.card').forEach(c=>{const st=makeState(c.dataset.m,+c.dataset.i);st.sel=-1;const ctx=c.querySelector('canvas').getContext('2d');ctx.setTransform(244/W,0,0,244/W,0,0);draw(ctx,st,true);const p=progress(st);c.querySelector('span').textContent=p>=1?'Finished':p>0?Math.floor(p*100)+'% done':'Not started'})});
 }
 $('#home').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.m,+c.dataset.i)});
 function seg(id,val,cb){const el=$('#'+id),set=v=>el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v));set(val);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.v);cb(+b.dataset.v)})}
